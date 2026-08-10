@@ -1,23 +1,29 @@
-﻿// Section 4, Lesson 124 - Extension methods
+﻿// Section 4, Lesson 126 - Interfaces
 
-using MainCoursework;
-using MainCoursework.Extensions;
+var bakeableDishes = new List<IBakeable>
+{
+    new Pizza(),
+    new Tiramisu()
+};
 
-// Example of multiline text
-var multilineText = @"aaaa
-bbbb
-cccc
-dddd";
-
-Console.WriteLine("Count of lines is " + multilineText.CountLines());
-
-// Above method can also be called like this, since the StringExtensions class is static:
-Console.WriteLine("Count of lines is " + StringExtensions.CountLines(multilineText));
-
-Console.WriteLine($"The season that comes after Spring is {Season.Spring.Next()}");
-Console.WriteLine($"The season that comes after Winter is {Season.Winter.Next()}");
+foreach (var bakeableDish in bakeableDishes)
+{
+    Console.WriteLine(bakeableDish.GetInstructions());
+}
 
 Console.ReadKey();
+
+public abstract class Dessert { }
+
+public interface IBakeable
+{
+    string GetInstructions();
+}
+
+public class Tiramisu : Dessert, IBakeable
+{
+    public string GetInstructions() => "Bake at 350F for 35 minutes.";
+}
 
 public enum Season
 {
@@ -27,7 +33,7 @@ public enum Season
     Winter
 }
 
-public class Pizza
+public class Pizza : IBakeable
 {
     public Ingredient ingredient;
 
@@ -37,8 +43,12 @@ public class Pizza
 
     public void AddIngredient(Ingredient ingredient) => _ingredients.Add(ingredient);
 
+    public string GetInstructions() => "Bake at 500F for 10 minutes, ideally on a stone.";
+
     // We have overriden the ToString Object class method here instead of keepiung the original name "Describe", since anyone trying to access the Describe method would see the name of the class when calling the ToString method on an instance of the Pizza class (Pizza object). This would cause unnecessary confusion and one would have to dig into the Pizza class code to see there is a method named "Describe". So we override the Object class' ToString method here instead to keep things to standard.
     public override string ToString() => $"This is a pizza with {string.Join(", ", _ingredients)}";
+
+
 }
 
 // Base class - any class extending this class can use variables and/or methods in this class

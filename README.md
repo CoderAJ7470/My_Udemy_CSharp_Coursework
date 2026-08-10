@@ -194,4 +194,13 @@ All paths in a non-void method must return a value
 - The parameter of the extended type must always come first, before any other parameters.
 - It is good practice to have extension methods of different types in their own classes.
 - Extension methods allow us to seemingly add methods to types that cannot have methods defined like enums (see example in Program.cs)
-	
+
+# Section 4, Lesson 125 - A need for interfaces
+- Interfaces are useful when the need arises for deriving from more than one base class
+
+# Section 4, Lesson 126 - Interfaces
+- Also, inheritance (base/derived classes) creates an "is-a" relationship, while interfaces create a "behaves like" relationship between types
+- In interfaces, we only delcare methods and each type implementing the interface needs to implement all methods in it
+	- All classes implementing the interface have to have the implemented methods with the "public" access modifier
+	- All methods defined in an interface are always implcitly virtual
+- See the code in FlyingTypes.cs for an example
