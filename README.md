@@ -215,3 +215,6 @@ All paths in a non-void method must return a value
 	- May provide implementations in non-abstract methods. Can also have abstract methods.
 	- Can contain data
 - Neither type can be instantiated
+
+# Section 4, Lesson 128 - JSON
+- In C#, serializtion is needed to convert a C# object to JSON format, while deserialization is needed to do the opposite.

@@ -1,17 +1,46 @@
-﻿// Section 4, Lesson 126 - Interfaces
+﻿// Section 4, Lesson 128 - JSON
 
-var bakeableDishes = new List<IBakeable>
+using System.Text.Json;
+
+var person = new Person
 {
-    new Pizza(),
-    new Tiramisu()
+    FirstName = "John",
+    LastName = "Smith",
+    YearOfBirth = 1972
 };
 
-foreach (var bakeableDish in bakeableDishes)
-{
-    Console.WriteLine(bakeableDish.GetInstructions());
-}
+// Serializing the above object to JSON
+var asJson = JsonSerializer.Serialize(person);
+Console.WriteLine("As JSON: ");
+Console.WriteLine(asJson);
+
+// Now deserializing the JSON back to a C# object
+var personJson = "{\"FirstName\":\"John\",\"LastName\":\"Smith\",\"YearOfBirth\":1972}";
+
+// Here, we need to specify the object into which we want to put the deserialized information
+var personObjectFromJson = JsonSerializer.Deserialize<Person>(personJson);
 
 Console.ReadKey();
+
+//var bakeableDishes = new List<IBakeable>
+//{
+//    new Pizza(),
+//    new Tiramisu()
+//};
+
+//foreach (var bakeableDish in bakeableDishes)
+//{
+//    Console.WriteLine(bakeableDish.GetInstructions());
+//}
+
+public class Person
+{
+    public string FirstName { get; set; }
+
+    public string LastName { get; set; }
+
+    public int YearOfBirth { get; set; }
+}
 
 public abstract class Dessert { }
 
