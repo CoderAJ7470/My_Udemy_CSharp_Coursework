@@ -204,3 +204,14 @@ All paths in a non-void method must return a value
 	- All classes implementing the interface have to have the implemented methods with the "public" access modifier
 	- All methods defined in an interface are always implcitly virtual
 - See the code in FlyingTypes.cs for an example
+
+# Section 4, Lesson 127 - Interfaces vs. abstract classes
+- Interfaces
+	- Define the set of operations that the implementing type must provide
+	- Does not provide any implementations of its own
+	- Doesn't contain any data
+- Abstract classes
+	- Blueprints for derived classes, representing a general category of things
+	- May provide implementations in non-abstract methods. Can also have abstract methods.
+	- Can contain data
+- Neither type can be instantiated
