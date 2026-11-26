@@ -2,36 +2,101 @@
 
 var ingredientCatalog = new IngredientCatalog();
 var ingredients = ingredientCatalog.Ingredients;
-string? userInput;
-bool validIngredient;
+var recipe = new Recipe();
 
-Console.WriteLine("Create your own cookie recipe! Choose from the following ingredients: \n");
+FileType fileType = FileType.Json;
+
+IRecipeRepository recipeRepository;
+
+if (fileType == FileType.Txt)
+{
+    recipeRepository = new TextRecipeRepository();
+}
+else
+{
+    recipeRepository = new JsonRecipeRepository();
+}
+
+List<Recipe> savedRecipes = recipeRepository.GetRecipes(ingredients);
+
+if (savedRecipes.Count > 0)
+{
+    Console.WriteLine("Existing recipes:");
+
+    for (int i = 0; i < savedRecipes.Count; i++)
+    {
+        Console.WriteLine($"\n{i + 1}.");
+
+        foreach (Ingredient ingredient in savedRecipes[i].Ingredients)
+        {
+            Console.WriteLine(
+                $"{ingredient.Name}. {ingredient.PreparationInstruction}"
+            );
+        }
+    }
+
+    Console.WriteLine();
+}
+
+Console.WriteLine("Create your own cookie recipe! Choose from the following ingredients:\n");
 
 foreach (var ingredient in ingredients)
 {
     Console.WriteLine($"{ingredient.Id}. {ingredient.Name}");
 }
 
-do
+while (true)
 {
-    Console.WriteLine("Add an ingredient by its number or enter any other key to print your recipe:");
-    userInput = Console.ReadLine();
+    Console.WriteLine(
+        "\nAdd another ingredient by its ID, or type anything else when finished."
+    );
+    Console.Write("Ingredient ID: ");
 
-    bool isSuccessful = int.TryParse(userInput, out int userChoice);
+    string? userInput = Console.ReadLine();
 
-    validIngredient = false;
-
-    if (isSuccessful)
+    if (!int.TryParse(userInput, out int userChoice))
     {
-        foreach (var ingredient in ingredients)
+        break;
+    }
+
+    Ingredient? selectedIngredient = null;
+
+    foreach (var ingredient in ingredients)
+    {
+        if (ingredient.Id == userChoice)
         {
-            if (userChoice == ingredient.Id)
-            {
-                validIngredient = true;
-                break;
-            }
+            selectedIngredient = ingredient;
+            break;
         }
     }
-} while (validIngredient);
 
-Console.ReadKey();
+    if (selectedIngredient is null)
+    {
+        Console.WriteLine("That ID is not in the ingredient list. Try again.");
+        continue;
+    }
+
+    recipe.Ingredients.Add(selectedIngredient);
+    Console.WriteLine($"{selectedIngredient.Id}.");
+}
+
+if (recipe.Ingredients.Count == 0)
+{
+    Console.WriteLine("No ingredients have been selected. Recipe will not be saved.");
+}
+else
+{
+    Console.WriteLine("\nRecipe added:");
+
+    foreach (var ingredient in recipe.Ingredients)
+    {
+        Console.WriteLine(
+            $"{ingredient.Name}. {ingredient.PreparationInstruction}"
+        );
+    }
+
+    recipeRepository.SaveRecipe(recipe);
+}
+
+Console.WriteLine("\nPress any key to close this program.");
+Console.ReadKey(true);
