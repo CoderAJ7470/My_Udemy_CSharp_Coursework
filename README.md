@@ -218,3 +218,7 @@ All paths in a non-void method must return a value
 
 # Section 4, Lesson 128 - JSON
 - In C#, serializtion is needed to convert a C# object to JSON format, while deserialization is needed to do the opposite.
+
+# Section 4, Lesson 132 - Cookies Recipe Assignment
+- Dependency inversion principle
+	- States that high-level modules should not depend on low-level modules; both should depend on abstractions. In other words, the dependencies of a type should not be ocnrete, but abstractions. In C#, this usually mean interfaces.
