@@ -92,7 +92,7 @@ All paths in a non-void method must return a value
 - The SRPAfterRefactoring contains all of the refactored code, which shows the refactored class "Names" that meets the SRP
 
 # Section 3, Lesson 95 - Global Using Directives
-- Greyed-out using statements like System.Linq, System.Collections.Generic etc can be removed safely from auto-generated files since they are also generated in a .g.cs file in the project's obj folder and used globally from there anyway; so it is redundant to have them in an auto-generated file in you project
+- Greyed-out "using" statements like System.Linq, System.Collections.Generic etc can be removed safely from auto-generated files since they are also generated in a .g.cs file in the project's obj folder and used globally from there anyway; so it is redundant to have them in an auto-generated file in you project
 - In general, it is good practice to remove greyed-out (unused) statements at the top of your file/s
 - Ideally, a separate file is created foir global using statements
 - The "global using" directive is available from C# V10 onwards (not avaiable below that version)
@@ -151,7 +151,7 @@ All paths in a non-void method must return a value
 	- E.g. BaseClass baseClass = new DerivedClass(some_stuff);
 	- This is possible since an object of the derived type is also an object of the base type
 - Downcasting requires an explicit cast
-	- E.g. DerivedClass derivedClass = new BaseClass();
+	- E.g. DerivedClass derivedClass = (DerivedClass)baseClass;
 	- This requires being careful since a variable of the base type can store an object that is not convertible to the derived type
 	- From the example in Program.cs, randomIngredient could store TomatoSauce and in that case, converting it to Cheddar will fail
 	- So we have to check if the cast is successfgul with the "is" operator
@@ -213,6 +213,7 @@ All paths in a non-void method must return a value
 - Abstract classes
 	- Blueprints for derived classes, representing a general category of things
 	- May provide implementations in non-abstract methods. Can also have abstract methods.
+	- Can also have their own constructors, which can then be used in derived classes.
 	- Can contain data
 - Neither type can be instantiated
 
@@ -221,4 +222,26 @@ All paths in a non-void method must return a value
 
 # Section 4, Lesson 132 - Cookies Recipe Assignment
 - Dependency inversion principle
-	- States that high-level modules should not depend on low-level modules; both should depend on abstractions. In other words, the dependencies of a type should not be ocnrete, but abstractions. In C#, this usually mean interfaces.
+	- States that high-level modules should not depend on low-level modules; both should depend on abstractions. In other words, the dependencies of a type should not be concrete, but abstractions. In C#, this usually mean interfaces.
+
+# Section 4, Lesson 139 - Cookies Recipe Assignment - Template Method Design Pattern
+- We define the template of some method in the base class, then specific steps of this algorithm are implemented in the derived classes.
+
+# Section 5, Lesson 146 - Throwing Exceptions Explicitly
+- It makes sense to throw an exception when
+	- We cannot handle invalid input reasonably, OR
+	- Invalid input is the developer's mistake
+
+# Section 5, Lesson 149 - Precise Exceptions
+- Throwing specific exceptions is better for the following reasons:
+	- Throwing exceptions of only the base Exception type from our code makes them indistinguishable for those who will try to handle them.
+	- Thropwing exceptions of the base Exception type will force other developers to do the same, leading to vague exceptions in other parts of the code.
+
+# Section 5, Lesson 150 - Re-throwing exceptions - "throw" vs. "throw ex"
+- Re-throwing exceptions makes sebse if we want to perform some additional steps e.g. show some message to the user or wrotye the information about the issue in some logs.
+- "Throw" preserves the stack trace - the stack trace will point to the mthods that caused the exception in the first place.
+- "Throw ex" does not preserve the stack trace. So we lose the information about the first place (first method) from where the exception was thrown.
+
+# Section 5, Lesson 152 - The Global Try-Catch Block
+- Can catch any exception not caught anywhere else.
+- It should surround the entry point to the application - usually the main method in Program.cs (the entire method in our Cookies Cookbook program as an example).
