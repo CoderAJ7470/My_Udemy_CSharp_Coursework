@@ -245,3 +245,19 @@ All paths in a non-void method must return a value
 # Section 5, Lesson 152 - The Global Try-Catch Block
 - Can catch any exception not caught anywhere else.
 - It should surround the entry point to the application - usually the main method in Program.cs (the entire method in our Cookies Cookbook program as an example).
+
+# Section 5, Lesson 156 - When to define custom exceptions
+- Principle of least surprise: The code should behave in such a way that most users expect it to behave.
+
+# Section 5, Lesson 158 - Two extreme schools of using exceptions
+- Downsides of using exceptions
+	- Negative impact on performance
+	- Make code harder to follow
+	- Exceptions are a hidden part of a method's signature
+
+# Section 5, Lesson 159 - Smart usage of exceptions - throw
+- OutOfMemoryException -> occurs when one of two things happen: either there are memory leaks, or the program is using too much memory.
+	- What is a memory leak? -> any unused memory is not properly freed up for usage elsewhere i.e. it is tied up and so sits idle, when it could be used by another part of the program, or something else in the machine.
+
+# Section 5, Smart usage of exceptions - catch
+- We should catch exceptions when we have something meaningful to do about them.
