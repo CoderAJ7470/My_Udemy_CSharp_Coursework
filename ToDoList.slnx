@@ -6,7 +6,7 @@
   <Project Path="Calculator/Sec2_Calculator.csproj" Id="fcae541c-3c01-477d-b116-86310bc636d2" />
   <Project Path="CookieRecipeCreator/CookieRecipeCreator.csproj" Id="984f0944-5f23-438a-8a35-986a58fb32b3" />
   <Project Path="DiceRollGame/DiceRollGame.csproj" Id="6d130d45-7a1f-43c8-8f07-fd6de025d030" />
-  <Project Path="Game Data Parser/Game Data Parser.csproj" Id="56ed5892-5fda-403e-93f1-7efec8723bd2" />
+  <Project Path="Game Data Parser/GameDataParser.csproj" Id="56ed5892-5fda-403e-93f1-7efec8723bd2" />
   <Project Path="SingleResponsibilityPrinciple/SRPBeforeRefactoring.csproj" Id="15fcc4e7-f49e-4962-9d1a-31892f65f488" />
   <Project Path="SRP_AfterRefactoring/SRPAfterRefactoring.csproj" Id="1619cf7c-6603-4d2d-b158-befe1d6cb5a9" />
   <Project Path="ToDoList/MainCoursework.csproj" />
