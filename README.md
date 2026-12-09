@@ -239,8 +239,8 @@ All paths in a non-void method must return a value
 
 # Section 5, Lesson 150 - Re-throwing exceptions - "throw" vs. "throw ex"
 - Re-throwing exceptions makes sebse if we want to perform some additional steps e.g. show some message to the user or wrotye the information about the issue in some logs.
-- "Throw" preserves the stack trace - the stack trace will point to the mthods that caused the exception in the first place.
-- "Throw ex" does not preserve the stack trace. So we lose the information about the first place (first method) from where the exception was thrown.
+- "throw" preserves the stack trace - the stack trace will point to the mthods that caused the exception in the first place.
+- "throw ex" does not preserve the stack trace. So we lose the information about the first place (first method) from where the exception was thrown.
 
 # Section 5, Lesson 152 - The Global Try-Catch Block
 - Can catch any exception not caught anywhere else.
@@ -258,6 +258,10 @@ All paths in a non-void method must return a value
 # Section 5, Lesson 159 - Smart usage of exceptions - throw
 - OutOfMemoryException -> occurs when one of two things happen: either there are memory leaks, or the program is using too much memory.
 	- What is a memory leak? -> any unused memory is not properly freed up for usage elsewhere i.e. it is tied up and so sits idle, when it could be used by another part of the program, or something else in the machine.
+- Also good to throw exceptions in scenarios where developers might make mistakes while coding.
 
-# Section 5, Smart usage of exceptions - catch
+# Section 5, Lesson 160 - Smart usage of exceptions - catch
 - We should catch exceptions when we have something meaningful to do about them.
+
+# Section 6, Lesson 172 - Understanding how List works under the hood
+- What is a data structure? -> a data type meant for storing and organizing data so it can be accessed and modified efficiently.
