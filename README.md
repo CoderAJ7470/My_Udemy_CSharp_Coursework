@@ -265,3 +265,6 @@ All paths in a non-void method must return a value
 
 # Section 6, Lesson 172 - Understanding how List works under the hood
 - What is a data structure? -> a data type meant for storing and organizing data so it can be accessed and modified efficiently.
+	- Lists
+		- Adding elements can take a lot of time and memory when the List is resized
+		- Removing a particular element at a given index also takes a lot of time since all elements to its right must be moved one index to the left, especially if the List is larfge or the element is close to the beginning of the List.
