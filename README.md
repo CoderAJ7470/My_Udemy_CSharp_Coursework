@@ -268,3 +268,6 @@ All paths in a non-void method must return a value
 	- Lists
 		- Adding elements can take a lot of time and memory when the List is resized
 		- Removing a particular element at a given index also takes a lot of time since all elements to its right must be moved one index to the left, especially if the List is larfge or the element is close to the beginning of the List.
+
+# Section 6, Lesson 177 - Tuples
+- A tuple is a data structure that represents two or more generic types, so we can have two or greater element tuples that are either of the same type or different types.
