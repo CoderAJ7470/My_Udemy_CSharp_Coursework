@@ -280,3 +280,21 @@ All paths in a non-void method must return a value
 	var decimals = new List<decimal> {1.1m, 0.5m, 20.4m, 12m};
 	var ints = decimals.ConvertTo<decimal, int>(); See lecture 181 in Section 6 if a review is needed.
 - The C# compiler can use the type of arguments only to infer the generic types, not the type of the result.
+
+# Section 6, Lesson 182: A need for type constraints
+- Type constraints limit the types that can be used as the generic parameter to some specific group that must meet certain criteria.
+	- E.g. if you are writing a method to create and return a collection of something (the something is unknown - could be ints, doubles, DateTime values etc), you would need to have a line of code that actually adds the value/s in question to the collection before returning them. So:
+		var result = new List<T>;
+
+		// inside a for loop, limited by the length of the collection
+		result.Add(new T()); // where T() is the parameterless constructor - but tro make this line of code work as intended without compiler issues, you would need to add the following to the method definition: where T: new()
+
+		This lets the compiler know exactly what type/s it will be dealing with for lines of code where somethng generic is being added or used.
+- Refer to the lesson for more details.
+
+# Section 6, Lesson 183 - Using the Stopwatch class to measure the performance of code
+- The Stopwatch class is a built-in C# class that ha methods allowing for the measuring of code speed and performance
+- Key points of using Stopwatch
+	- It is useful for doing rough measurements of code execution time
+	- Solid performance measurements should be done many times in a row and an averagae of those should be calculated to get the rough estimate of time taken for a certain method or block of code
+	- It should be ensured that the environment in which the mesasurements are taken is stable so thatthe execution time is not affected
