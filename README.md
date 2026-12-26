@@ -271,3 +271,12 @@ All paths in a non-void method must return a value
 
 # Section 6, Lesson 177 - Tuples
 - A tuple is a data structure that represents two or more generic types, so we can have two or greater element tuples that are either of the same type or different types.
+
+# Section 6, Lesson 181 - Convert.ChangeType method; the "typeof" keyword and the Type object
+- The "Type" is a class that represents different types in C#. It constain properties like the Type's name, the namespace to which that type belongs, the base type, or the list of the type's constructors.
+- It is a part of the "reflection" mechanism.
+- When calling a method that takes type parameters, C# requires that we specify all type parametersw, or none of them.
+	- E.g. if a method has this signature: public static List<TTarget> ConvertTo<TSource, TTarget>(this List<TSource input) and we call it in some other area of the codebase, we need to speicfy the type parameters like so:
+	var decimals = new List<decimal> {1.1m, 0.5m, 20.4m, 12m};
+	var ints = decimals.ConvertTo<decimal, int>(); See lecture 181 in Section 6 if a review is needed.
+- The C# compiler can use the type of arguments only to infer the generic types, not the type of the result.
