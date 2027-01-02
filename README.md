@@ -298,3 +298,10 @@ All paths in a non-void method must return a value
 	- It is useful for doing rough measurements of code execution time
 	- Solid performance measurements should be done many times in a row and an averagae of those should be calculated to get the rough estimate of time taken for a certain method or block of code
 	- It should be ensured that the environment in which the mesasurements are taken is stable so thatthe execution time is not affected
+
+# Section 6, Lesson 185 - The IComparable Interface and puttingt objects/lists into order or sorting them
+- IComparable
+	- This is a built-in interface that provides a way to compare two **objects** for **sorting** purposes.
+
+- Sorting
+	- to sort a list of any type, we can use the built-in Sort method.
